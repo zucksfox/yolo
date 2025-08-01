@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Struk FamilyMart</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: monospace;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    #struk {
+      background: white;
+      padding: 20px;
+      max-width: 380px;
+      margin: auto;
+      border: 1px dashed #000;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+    }
+    .line {
+      border-top: 1px solid #000;
+      margin: 10px 0;
+    }
+    #btn-download {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="struk">
+  <h2 style="text-align:center">FamilyMart</h2>
+  <p style="text-align:left">
+    STORE : FMI RSUD CENGKARENG<br>
+    <span id="datetime"></span><br>
+    RCT NO : <span id="rctNo"></span><br>
+    CASHIER : Andi Hardiansah<br>
+    <strong>*SALES RECEIPT*</strong>
+  </p>
+
+  <div class="item">
+    <span>SilverQueen Classic 3x55 g Special Independence Edition</span>
+    <span>35,900</span>
+  </div>
+  <p style="text-align:left">35,900 x 20</p>
+
+  <div class="item">
+    <strong>TOTAL</strong>
+    <strong>Rp 718,000</strong>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="item">
+    <span>DANA</span>
+    <span>Rp 718,000</span>
+  </div>
+  <p style="text-align:left">Z98057206JGJ12</p>
+
+  <div class="line"></div>
+
+  <div class="item">
+    <strong>TOTAL PAID</strong>
+    <strong>Rp 718,000</strong>
+  </div>
+  <div class="item">
+    <span>CHANGES</span>
+    <span>0</span>
+  </div>
+  <div class="item">
+    <span># ITEM SOLD</span>
+    <span>20</span>
+  </div>
+  <div class="item">
+    <span>DPP Nilai Lain</span>
+    <span>Rp 64,000</span>
+  </div>
+  <div class="item">
+    <span>PPP</span>
+    <span>PPP 1,0</span>
+  </div>
+
+  <p style="text-align:left">
+    Harga sudah termasuk pajak<br>
+    PT Fajar Mitra Indah<br>
+    WA Business: 0898-3862-8998<br>
+    IG & TIKTOK: @FamilyMartID
+  </p>
+
+  <div style="text-align:center; margin-top:20px;">
+    <img id="qrcode" src="https://api.qrserver.com/v1/create-qr-code/?data=FamilyMart&size=100x100" width="80">
+  </div>
+</div>
+
+<button id="btn-download">Download Struk</button>
+
+<script>
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID', {
+    weekday: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  }) + " " + now.toLocaleTimeString('id-ID');
+  document.getElementById("datetime").textContent = dateStr;
+
+  const rctNo = Math.floor(100000 + Math.random() * 900000);
+  document.getElementById("rctNo").textContent = rctNo;
+
+  // Download manual via tombol
+  document.getElementById("btn-download").onclick = function () {
+    html2canvas(document.getElementById("struk"), {
+      backgroundColor: "#ffffff",
+      scale: 3
+    }).then(canvas => {
+      canvas.toBlob(function(blob) {
+        const link = document.createElement('a');
+        link.download = 'struk_familymart.jpg';
+        link.href = URL.createObjectURL(blob);
+        link.click();
+      }, 'image/jpeg', 1.0);
+    });
+  };
+</script>
+
+</body>
+</html>
